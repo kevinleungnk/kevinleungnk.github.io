@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>520 授權中轉 · 520 sign-in relay</title>
+<style>
+  body { font-family: -apple-system, "PingFang HK", "Noto Sans TC", sans-serif; margin: 0; padding: 48px 24px; text-align: center; color: #222; background: #fafafa; line-height: 1.6; }
+  a.btn { display: inline-block; margin-top: 20px; padding: 12px 24px; border-radius: 10px; background: #f5a623; color: #fff; text-decoration: none; font-weight: 600; }
+  .muted { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h2>正在返回 520…</h2>
+  <p>Returning to 520…</p>
+  <p class="muted">如果冇自動打開，請撳下面按鈕。<br>If it does not open automatically, tap the button below.</p>
+  <a class="btn" id="open-app" href="ma520://oauth/callback">打開 520 · Open 520</a>
+  <p class="muted">此頁只會將授權結果轉交 520 app，不會儲存密碼或換取 token。<br>This page only forwards the authorization result to the 520 app. It does not store passwords or exchange tokens.</p>
+<script>
+(function () {
+  var ALLOWED = ["code", "state", "error", "error_description"];
+  var incoming = new URLSearchParams(window.location.search);
+  var out = new URLSearchParams();
+  ALLOWED.forEach(function (k) {
+    if (incoming.has(k)) out.set(k, incoming.get(k));
+  });
+  var qs = out.toString();
+  var target = "ma520://oauth/callback" + (qs ? "?" + qs : "");
+  document.getElementById("open-app").setAttribute("href", target);
+  try { window.location.replace(target); } catch (e) {}
+})();
+<\/script>
+</body>
+</html>
